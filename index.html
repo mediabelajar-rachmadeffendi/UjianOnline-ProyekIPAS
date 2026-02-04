@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Sekolah Berbasis Komputer</title>
+    <!-- Tailwind CSS untuk Desain Modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f3f4f6; }
+        .option-radio:checked + div {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+        .option-radio:checked + div .radio-dot {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+        .radio-dot {
+            height: 1.25rem;
+            width: 1.25rem;
+            border-radius: 50%;
+            border: 2px solid #9ca3af;
+            display: inline-block;
+            margin-right: 0.75rem;
+            transition: all 0.2s;
+        }
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Modal Animation */
+        .modal-enter { opacity: 0; transform: scale(0.95); }
+        .modal-enter-active { opacity: 1; transform: scale(1); transition: opacity 0.2s, transform 0.2s; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen text-gray-800 select-none">
+
+    <!-- BAGIAN 1: FORM IDENTITAS (LOGIN) -->
+    <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-t-4 border-blue-600">
+            <div class="text-center mb-8">
+                <!-- LOGO DIGANTI DISINI -->
+                <!-- Menggunakan format thumbnail agar lebih mudah dimuat -->
+                <img src="https://drive.google.com/thumbnail?id=1IaxBPYkYwrEtfHvWsIJaPF57o8tXR2l7&sz=w500" alt="Logo Sekolah" class="h-24 mx-auto mb-2 object-contain">
+                
+                <!-- KETERANGAN TAMBAHAN -->
+                <p class="text-blue-600 font-bold text-lg mb-2 tracking-wide uppercase">Proyek IPAS</p>
+                
+                <h1 class="text-2xl font-bold text-gray-800">Sistem Ujian Online</h1>
+                <p class="text-gray-500 text-sm mt-2">Silahkan isi identitas diri dengan benar</p>
+            </div>
+
+            <form id="loginForm" onsubmit="startExam(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Nama Lengkap</label>
+                    <input type="text" id="nama" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition" placeholder="Contoh: Budi Santoso">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">No Absen</label>
+                    <input type="number" id="no_absen" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition" placeholder="Contoh: 15">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Kelas</label>
+                    <select id="kelas" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition bg-white">
+                        <option value="" disabled selected>Pilih Kelas</option>
+                        <option value="X TKP A">X TKP A</option>
+                        <option value="X TPTUP A">X TPTUP A</option>
+                        <option value="X TPTUP C">X TPTUP C</option>
+                        <option value="X RPL A">X RPL A</option>
+                        <option value="X RPL B">X RPL B</option>
+                    </select>
+                </div>
+
+                <!-- Info Waktu -->
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock text-blue-500 mr-3"></i>
+                        <div>
+                            <p class="text-sm text-blue-700 font-bold">Waktu Pengerjaan: 100 Menit</p>
+                            <p class="text-xs text-blue-600">Hitung mundur dimulai saat klik tombol Mulai.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-exclamation-triangle text-yellow-400"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-yellow-700">
+                                <strong>PERHATIAN:</strong> Dilarang keluar dari browser atau berpindah tab. Sistem akan otomatis mengirim jawaban jika terdeteksi keluar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg transition transform hover:-translate-y-1">
+                    Mulai Ujian <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BAGIAN 2: HALAMAN UJIAN -->
+    <div id="exam-section" class="hidden min-h-screen pb-20">
+        <!-- Header Fixed -->
+        <div class="fixed top-0 left-0 right-0 bg-white shadow-md z-10 px-4 py-2 md:py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex w-10 h-10 bg-blue-100 rounded-full items-center justify-center text-blue-600 font-bold">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <h2 id="display-nama" class="font-bold text-sm md:text-base truncate max-w-[120px] md:max-w-[200px]">Siswa</h2>
+                    <p id="display-kelas" class="text-xs text-gray-500">Kelas</p>
+                </div>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="flex items-center gap-2 md:gap-4">
+                <div id="timer-container" class="bg-gray-100 border border-gray-300 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                    <i class="fas fa-stopwatch text-gray-600"></i>
+                    <span id="timer-display" class="font-mono text-lg font-bold text-gray-800">01:40:00</span>
+                </div>
+                
+                <div class="hidden md:block bg-red-50 text-red-600 px-3 py-1 rounded-full text-xs font-bold border border-red-200 animate-pulse">
+                    <i class="fas fa-circle text-[8px] mr-1"></i> LIVE
+                </div>
+            </div>
+        </div>
+
+        <!-- Container Soal -->
+        <div class="container mx-auto max-w-3xl mt-24 px-4">
+            <div id="questions-container" class="space-y-6">
+                <!-- Soal akan digenerate oleh Javascript di sini -->
+            </div>
+
+            <!-- Tombol Submit -->
+            <div class="mt-8 mb-12">
+                <button type="button" onclick="handleMainSubmit()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition transform hover:scale-[1.01]">
+                    <i class="fas fa-check-circle mr-2"></i> Kumpulkan Jawaban
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BAGIAN 3: LOADING, MODAL & HASIL -->
+    
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-6 transform transition-all scale-100 animate-fade-in">
+            <div id="modal-icon" class="mb-4 text-center text-3xl"></div>
+            <h3 id="modal-title" class="text-xl font-bold text-gray-800 mb-2 text-center">Konfirmasi</h3>
+            <p id="modal-message" class="text-gray-600 mb-6 text-center">Pesan default</p>
+            <div class="flex justify-center space-x-3" id="modal-buttons">
+                <!-- Buttons will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="hidden fixed inset-0 bg-gray-900 bg-opacity-90 z-50 flex flex-col items-center justify-center text-white">
+        <i class="fas fa-circle-notch fa-spin text-5xl mb-4 text-blue-400"></i>
+        <p class="text-lg font-semibold">Mengirim Jawaban ke Server...</p>
+        <p class="text-sm text-gray-400 mt-2">Mohon tunggu, jangan tutup halaman ini.</p>
+    </div>
+
+    <!-- Hasil -->
+    <div id="result-section" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md text-center">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-check text-4xl text-green-600"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Ujian Selesai!</h2>
+            <p class="text-gray-600 mb-6" id="result-message">Jawaban Anda telah berhasil direkam.</p>
+            
+            <div class="bg-blue-50 rounded-xl p-6 mb-6">
+                <p class="text-sm text-blue-600 font-semibold uppercase tracking-wider">Nilai Anda</p>
+                <div class="text-5xl font-extrabold text-blue-800 my-2" id="final-score">0</div>
+                <p class="text-xs text-gray-500">Skor Maksimal: 100</p>
+            </div>
+
+            <button onclick="window.location.reload()" class="text-gray-500 hover:text-gray-700 text-sm underline">
+                Kembali ke Halaman Utama
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- KONFIGURASI ---
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxIPx1PQRhNf5gmKB9NeQuNA6QvXys_MS8W2fdxlc8g-plGDpsLBjj4yp1RjKvgWGUV/exec'; 
+        const EXAM_DURATION_MINUTES = 100; // DURASI 100 MENIT
+
+        let studentData = {};
+        let isExamActive = false;
+        let userAnswers = {};
+        let submitted = false;
+        
+        // Timer Variables
+        let timeRemaining = EXAM_DURATION_MINUTES * 60; // Convert to seconds
+        let timerInterval;
+
+        // --- DATA SOAL ---
+        const questionsDb = [
+            { id: 1, text: "Berdasarkan data Badan Pusat Statistik (BPS), berapakah luas wilayah daratan Indonesia?", options: {A:"3.257.483 km²", B:"5.168.414.32 km²", C:"1.910.931.32 km²", D:"5.290.000 km²", E:"1.888.234.12 km²"}, key: "C" },
+            { id: 2, text: "Berdasarkan data BPS, berapakah luas wilayah perairan Indonesia?", options: {A:"1.910.931.32 km²", B:"3.257.483 km²", C:"1.500.000 km²", D:"4.100.200 km²", E:"5.290.000 km²"}, key: "B" },
+            { id: 3, text: "Batas wilayah Indonesia di sebelah Utara berbatasan dengan negara dan laut mana saja?", options: {A:"Timor Leste, Australia, dan Samudra Hindia.", B:"Malaysia, Palau, Filipina, dan Laut Tiongkok Selatan.", C:"Papua Nugini dan Samudra Pasifik.", D:"Samudra Atlantik dan Filipina.", E:"Vietnam, Thailand, dan Samudra Pasifik."}, key: "B" },
+            { id: 4, text: "Negara dan Samudra yang menjadi batas wilayah Indonesia di sebelah Selatan adalah...", options: {A:"Malaysia, Filipina, dan Laut Tiongkok Selatan.", B:"Samudra Pasifik dan Papua Nugini.", C:"Timor Leste, Australia, dan Samudra Hindia.", D:"India dan Samudra Atlantik.", E:"Singapura, Thailand, dan Samudra Hindia."}, key: "C" },
+            { id: 5, text: "Batas wilayah Indonesia yang berbatasan langsung dengan Samudra Hindia terdapat di sebelah...", options: {A:"Utara", B:"Selatan", C:"Barat", D:"Timur", E:"Tengah"}, key: "C" },
+            { id: 6, text: "Batas wilayah Indonesia di sebelah Timur berbatasan dengan negara mana saja?", options: {A:"Malaysia dan Laut Tiongkok Selatan.", B:"Australia dan Timor Leste.", C:"Filipina dan Samudra Hindia.", D:"Papua Nugini dan Samudra Pasifik.", E:"Vietnam dan Samudra Atlantik."}, key: "D" },
+            { id: 7, text: "Apa definisi dari batas wilayah negara?", options: {A:"Garis khayal yang membentang horizontal di peta.", B:"Posisi suatu wilayah berdasarkan susunan batuan.", C:"Garis batas yang merupakan pemisah kedaulatan suatu negara.", D:"Titik pertemuan antarlempeng tektonik.", E:"Daerah datar dengan ketinggian hampir sama."}, key: "C" },
+            { id: 8, text: "Letak suatu tempat berdasarkan garis lintang dan bujur disebut letak...", options: {A:"Geografis", B:"Geologis", C:"Astronomi", D:"Astronomis", E:"Keruangan"}, key: "D" },
+            { id: 9, text: "Garis khayal yang membentang horizontal pada peta atau globe dikenal sebagai garis...", options: {A:"Garis bujur", B:"Garis imajiner", C:"Garis khatulistiwa", D:"Garis lintang", E:"Garis horizontal"}, key: "D" },
+            { id: 10, text: "Secara astronomis, Indonesia terletak di antara rentang lintang berapa?", options: {A:"6° LU-11°LS", B:"95° BT-141° BT", C:"10° LU-10° LS", D:"5° LU-15° LS", E:"90° BT-135° BT"}, key: "A" },
+            { id: 11, text: "Dampak utama dari letak Indonesia yang terletak pada lintang rendah adalah...", options: {A:"Indonesia sering dilalui angin taifun.", B:"Indonesia hanya memiliki satu zona waktu.", C:"Terjadinya pergantian musim yang tidak stabil.", D:"Seluruh wilayah Indonesia terletak di daerah beriklim tropis (panas).", E:"Suhu rata-rata tahunan yang sangat rendah."}, key: "D" },
+            { id: 12, text: "Zona Waktu Indonesia bagian Barat (WIB) memiliki selisih waktu berapa jam lebih awal dari waktu Greenwich?", options: {A:"6 jam", B:"7 jam", C:"8 jam", D:"9 jam", E:"10 jam"}, key: "B" },
+            { id: 13, text: "Zona Waktu Indonesia bagian Tengah (WITA) didasarkan pada meridian pangkal berapa?", options: {A:"105° BT", B:"120° BT", C:"135° BT", D:"95° BT", E:"115° BT"}, key: "B" },
+            { id: 14, text: "Wilayah yang termasuk dalam zona Waktu Indonesia bagian Timur (WIT) meliputi provinsi mana saja?", options: {A:"Seluruh provinsi di Sumatra dan Jawa.", B:"Provinsi Kalimantan Timur, Selatan, dan Sulawesi.", C:"Bali, NTT, NTB, dan sebagian Kalimantan.", D:"Seluruh provinsi di Papua, Maluku, dan Maluku Utara.", E:"Kalimantan Barat dan Kalimantan Tengah."}, key: "D" },
+            { id: 15, text: "Letak atau posisi suatu wilayah atau daerah dilihat dari kenyataan di permukaan bumi disebut letak...", options: {A:"Astronomis", B:"Geologis", C:"Klimatologis", D:"Geografis", E:"Fisik"}, key: "D" },
+            { id: 16, text: "Berdasarkan letak geografisnya, Indonesia berada di antara dua benua, yaitu Benua Asia dan Benua...", options: {A:"Eropa", B:"Amerika", C:"Afrika", D:"Antartika", E:"Australia"}, key: "E" },
+            { id: 17, text: "Salah satu keuntungan letak geografis Indonesia adalah menjadikannya sebagai...", options: {A:"Negara yang tidak rawan gempa bumi.", B:"Negara yang selalu beriklim subtropis.", C:"Jalur perdagangan internasional.", D:"Wilayah dengan satu zona waktu.", E:"Pusat lempeng tektonik dunia."}, key: "C" },
+            { id: 18, text: "Posisi suatu wilayah berdasarkan susunan batuan atau struktur lempeng tektonik besar disebut letak...", options: {A:"Astronomis", B:"Geografis", C:"Geologis", D:"Kultural", E:"Maritim"}, key: "C" },
+            { id: 19, text: "Tiga lempeng tektonik besar yang bertemu di wilayah Indonesia, menyebabkan daerah ini rawan gempa bumi, adalah...", options: {A:"Lempeng Amerika, Lempeng Afrika, dan Lempeng Eurasia.", B:"Lempeng Atlantik, Lempeng Pasifik, dan Lempeng Eurasia.", C:"Lempeng Indo-Australia, Lempeng Eurasia, dan Lempeng Pasifik.", D:"Lempeng Utara, Lempeng Selatan, dan Lempeng Timur.", E:"Lempeng Antartika, Lempeng Indo-Australia, dan Lempeng Pasifik."}, key: "C" },
+            { id: 20, text: "Bentuk kenampakan alam yang ada di permukaan bumi, baik berupa daratan maupun perairan, disebut...", options: {A:"Bentang buatan", B:"Pola keruangan", C:"Struktur geologi", D:"Bentang alam", E:"Ekstrusi magma"}, key: "D" },
+            { id: 21, text: "Bagian permukaan bumi yang berbentuk kerucut atau kubah dengan ketinggian lebih dari 1.500 meter di atas permukaan laut (dpl) disebut...", options: {A:"Bukit", B:"Dataran rendah", C:"Plato", D:"Pegunungan", E:"Gunung"}, key: "E" },
+            { id: 22, text: "Daerah yang memiliki kemiripan dengan gunung tetapi memiliki skala yang lebih kecil dan sumber air yang tidak banyak disebut...", options: {A:"Gunung api", B:"Plato", C:"Dataran tinggi", D:"Bukit dan Perbukitan", E:"Lembah"}, key: "D" },
+            { id: 23, text: "Dataran rendah merupakan daerah datar yang cocok dijadikan wilayah untuk kegiatan berikut, kecuali...", options: {A:"Pertanian", B:"Perkebunan", C:"Peternakan", D:"Kegiatan industri", E:"Penelitian lempeng tektonik"}, key: "E" },
+            { id: 24, text: "Suatu daerah berbentuk datar di permukaan bumi yang mempunyai ketinggian lebih dari 500 meter di atas permukaan laut disebut...", options: {A:"Dataran Rendah", B:"Dataran Tinggi", C:"Bukit", D:"Gunung", E:"Lembah"}, key: "B" },
+            { id: 25, text: "Dataran tinggi yang memiliki puncak datar dan cukup luas, berbeda dengan dataran tinggi yang puncaknya sempit, biasa disebut...", options: {A:"Gunung", B:"Pegunungan", C:"Perbukitan", D:"Plato", E:"Kawah"}, key: "D" },
+            { id: 26, text: "Karena berada di khatulistiwa dan berbentuk kepulauan yang dikelilingi lautan, suhu di Indonesia cenderung...", options: {A:"Sangat dingin", B:"Bersuhu Hangat", C:"Bersuhu ekstrem", D:"Berubah-ubah sepanjang hari", E:"Di bawah 18°C"}, key: "B" },
+            { id: 27, text: "Sifat kepulauan dan pengaruh lautan menyebabkan suhu ekstrem tidak pernah terjadi di Indonesia karena lautan memiliki fungsi...", options: {A:"Menarik angin taifun.", B:"Meningkatkan kelembapan udara.", C:"Menetralkan suhu ekstrem.", D:"Menghambat sinar matahari.", E:"Meningkatkan intensitas penyinaran."}, key: "C" },
+            { id: 29, text: "Angin muson yang berembus dari Australia menuju arah Asia melalui Indonesia pada periode April-Oktober adalah...", options: {A:"Angin muson barat", B:"Angin muson utara", C:"Angin muson selatan", D:"Angin muson timur", E:"Angin taifun"}, key: "D" },
+            { id: 30, text: "Indonesia mengalami musim kemarau pada periode April-Oktober karena hembusan Angin muson timur...", options: {A:"Banyak mendatangkan hujan di Indonesia.", B:"Berembus dari Samudra Pasifik.", C:"Tidak banyak mendatangkan hujan di Indonesia.", D:"Berembus melewati gurun pasir.", E:"Mengalami stagnasi di khatulistiwa."}, key: "C" },
+            { id: 31, text: "Angin muson barat terjadi dalam periode...", options: {A:"Januari-Maret", B:"April-Oktober", C:"Juni-Agustus", D:"Oktober-April", E:"Desember-Februari"}, key: "D" },
+            { id: 32, text: "Sistem politik yang digunakan pada periode tahun 1945-1959 di Indonesia adalah...", options: {A:"Demokrasi Pancasila", B:"Demokrasi terpimpin", C:"Demokrasi liberal", D:"Monarki absolut", E:"Otokrasi"}, key: "C" },
+            { id: 33, text: "Pergantian konstitusi yang terjadi pada periode 1945-1959 meliputi UUD 1945, Konstitusi RIS, dan...", options: {A:"UUD 1950", B:"UUD Sementara", C:"Dekrit Presiden", D:"Piagam Jakarta", E:"Pancasila"}, key: "A" },
+            { id: 34, text: "Sistem demokrasi terpimpin terbentuk pada periode 1959-1965 setelah Presiden Soekarno mengeluarkan...", options: {A:"Proklamasi Kemerdekaan 17 Agustus 1945", B:"Supersemar 1966", C:"Dekrit Presiden 5 Juli 1959", D:"Amanat Presiden 1965", E:"Konstitusi RIS"}, key: "C" },
+            { id: 35, text: "Periode Orde Baru yang dikembangkan dengan demokrasi Pancasila terjadi pada masa pemerintahan Soeharto, yaitu tahun...", options: {A:"1945-1959", B:"1959-1965", C:"1966-1998", D:"1998-sekarang", E:"1950-1960"}, key: "C" },
+            { id: 36, text: "Pelaksanaan demokrasi di era Reformasi (1998-sekarang) ditandai dengan lengsernya...", options: {A:"Soekarno", B:"B.J. Habibie", C:"Soeharto", D:"Megawati Soekarnoputri", E:"Abdurrahman Wahid"}, key: "C" },
+            { id: 37, text: "Sarana bagi rakyat dalam menjalankan kedaulatannya di ranah politik, yang memilih Presiden dan Wakil Presiden, anggota DPR, dan anggota DPD, adalah...", options: {A:"Unjuk rasa", B:"Dialog terbuka politik", C:"Pertukaran duta negara", D:"Pemilihan umum", E:"Membina persahabatan"}, key: "D" },
+            { id: 38, text: "Aktivitas politik luar negeri Indonesia, di antaranya adalah membina persahabatan dan kerja sama antarnegara di dunia dalam bidang-bidang berikut, kecuali...", options: {A:"Sosial budaya", B:"Ekonomi", C:"Pertahanan keamanan", D:"Iptek", E:"Mengubah bentuk pemerintahan negara lain"}, key: "E" },
+            { id: 39, text: "Kondisi sosial budaya dapat diamati secara langsung melalui...", options: {A:"Letak astronomis", B:"Struktur geologi", C:"Interaksi sosial", D:"Perhitungan BPS", E:"Ekstrusi magma"}, key: "C" },
+            { id: 40, text: "Masyarakat yang cenderung berpikir kritis dan pragmatis saat berhadapan dengan masalah kehidupan diidentikkan dengan masyarakat...", options: {A:"Pedalaman", B:"Perbukitan", C:"Pedagogis", D:"Perkotaan", E:"Pedesaan"}, key: "D" },
+            { id: 41, text: "Masyarakat pedesaan masih menjunjung tinggi norma-norma sosial, yang dicontohkan saat menyelenggarakan hajatan dengan cara...", options: {A:"Menyewa jasa penyelenggara acara.", B:"Mengandalkan teknologi modern.", C:"Menyiapkan berbagai hal secara mandiri.", D:"Melakukan dialog terbuka.", E:"Berpikir secara pragmatis."}, key: "C" },
+            { id: 42, text: "Apa yang menjadi alasan utama taraf pendidikan masyarakat perkotaan umumnya lebih tinggi daripada masyarakat pedesaan?", options: {A:"Hanya masyarakat kota yang memiliki sistem kekerabatan yang erat.", B:"Masyarakat kota tidak terpengaruh oleh budaya luar.", C:"Tuntutan kehidupan kota yang lebih kompleks dengan perkembangan teknologi yang sangat cepat.", D:"Tingkat mobilitas di desa jauh lebih tinggi.", E:"Masyarakat kota lebih menjunjung tinggi norma sosial."}, key: "C" },
+            { id: 43, text: "Karakter asli yang dimiliki oleh bangsa Indonesia yang masih terlihat pada perilaku kehidupan masyarakat pedesaan adalah...", options: {A:"Pola pikir pragmatis.", B:"Tingkat mobilitas yang tinggi.", C:"Sistem kekerabatan yang erat.", D:"Ketergantungan pada jasa penyelenggara acara.", E:"Sikap individualistis."}, key: "C" },
+            { id: 44, text: "Kerja sama yang dijalin antara dua negara, yang bertujuan untuk membina hubungan dan menjalin kerja sama dalam berbagai bidang, disebut...", options: {A:"Kerja Sama Multilateral", B:"Kerja Sama Regional", C:"Kerja Sama Internasional", D:"Kerja Sama Bilateral", E:"Kerja Sama Umum"}, key: "D" },
+            { id: 45, text: "Dalam kerja sama bilateral, Indonesia selalu mengajak negara sahabat untuk tidak mencampuri urusan dalam negeri negara lain dan mengedepankan...", options: {A:"Penggunaan kekerasan.", B:"Kepentingan ekonomi pribadi.", C:"Keputusan sepihak.", D:"Dialog dalam mengambil keputusan.", E:"Kekuatan militer."}, key: "D" },
+            { id: 46, text: "Contoh kerja sama bilateral negara Indonesia yang disebutkan dalam teks adalah ekspor komoditas Indonesia ke...", options: {A:"Filipina", B:"Australia", C:"Amerika Serikat", D:"Jerman", E:"Tiongkok"}, key: "D" },
+            { id: 47, text: "Kerja sama antara negara-negara dalam suatu wilayah atau satu kawasan disebut...", options: {A:"Kerja Sama Bilateral", B:"Kerja Sama Multilateral", C:"Kerja Sama Global", D:"Kerja Sama Regional", E:"Kerja Sama Transnasional"}, key: "D" },
+            { id: 48, text: "Organisasi berikut yang merupakan contoh kerja sama regional Indonesia adalah...", options: {A:"PBB", B:"IMF", C:"WTO", D:"ASEAN", E:"NATO"}, key: "D" },
+            { id: 49, text: "Apa kepanjangan dari APEC, yang merupakan salah satu contoh kerja sama regional?", options: {A:"Association of Southeast Asian Nations", B:"Asia Pacific Economic Cooperation", C:"Asian Permanent Economic Council", D:"African Pacific Economic Community", E:"Asean Pacific Education Center"}, key: "B" },
+            { id: 50, text: "Kerja sama yang dilakukan lebih dari dua negara atau kerja sama yang dilakukan antarnegara dengan lembaga internasional disebut...", options: {A:"Kerja Sama Bilateral", B:"Kerja Sama Regional", C:"Kerja Sama Internal", D:"Kerja Sama Multilateral", E:"Kerja Sama Antar-Blok"}, key: "D" },
+            { id: 51, text: "Dalam kerja sama multilateral, negara yang peranannya terbatas dalam urusan internasional disebut sebagai...", options: {A:"Anggota utama", B:"Anggota aktif", C:"Anggota pasif", D:"Anggota pendukung", E:"Anggota menengah"}, key: "B" },
+            { id: 52, text: "Lembaga internasional berikut yang termasuk contoh kerja sama multilateral Indonesia adalah...", options: {A:"ASEAN", B:"APEC", C:"Forum Regional ASEAN (ARF)", D:"Dana Moneter Internasional (IMF)", E:"NAFTA"}, key: "D" }
+        ];
+
+        // --- FUNGSI ACAK SOAL (SHUFFLE) ---
+        // Algoritma Fisher-Yates untuk mengacak urutan array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Terapkan acak soal pada database soal sebelum diambil 50 soal
+        // Menggunakan [...questionsDb] agar array asli tidak termutasi, lalu di-shuffle, baru di-slice
+        const finalQuestions = shuffleArray([...questionsDb]).slice(0, 50);
+
+        // --- MODAL SYSTEM ---
+        function showModal(title, message, type = 'confirm', callback = null) {
+            const modal = document.getElementById('custom-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMsg = document.getElementById('modal-message');
+            const modalBtns = document.getElementById('modal-buttons');
+            const modalIcon = document.getElementById('modal-icon');
+
+            modalTitle.innerText = title;
+            modalMsg.innerHTML = message;
+            
+            modalBtns.innerHTML = ''; // Reset buttons
+
+            if (type === 'confirm') {
+                modalIcon.innerHTML = '<i class="fas fa-question-circle text-blue-500"></i>';
+                
+                const btnCancel = document.createElement('button');
+                btnCancel.className = "px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 font-medium transition";
+                btnCancel.innerText = "Batal";
+                btnCancel.onclick = () => closeModal();
+
+                const btnOk = document.createElement('button');
+                btnOk.className = "px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-bold shadow transition";
+                btnOk.innerText = "Ya, Lanjutkan";
+                btnOk.onclick = () => { closeModal(); if(callback) callback(); };
+
+                modalBtns.appendChild(btnCancel);
+                modalBtns.appendChild(btnOk);
+            } else if (type === 'alert') {
+                modalIcon.innerHTML = '<i class="fas fa-exclamation-triangle text-yellow-500"></i>';
+                
+                const btnOk = document.createElement('button');
+                btnOk.className = "px-6 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-bold shadow transition";
+                btnOk.innerText = "OK";
+                btnOk.onclick = () => { closeModal(); if(callback) callback(); };
+                
+                modalBtns.appendChild(btnOk);
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // --- TIMER LOGIC ---
+        function startTimer() {
+            const timerDisplay = document.getElementById('timer-display');
+            const timerContainer = document.getElementById('timer-container');
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+
+                // Format Waktu
+                const hours = Math.floor(timeRemaining / 3600);
+                const minutes = Math.floor((timeRemaining % 3600) / 60);
+                const seconds = timeRemaining % 60;
+                
+                timerDisplay.innerText = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                // Warning 5 Menit Terakhir (300 detik)
+                if (timeRemaining <= 300) {
+                    timerDisplay.classList.add('text-red-600');
+                    timerDisplay.classList.remove('text-gray-800');
+                    timerContainer.classList.add('bg-red-50', 'border-red-300');
+                    timerContainer.classList.remove('bg-gray-100');
+                }
+
+                // Waktu Habis
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            isExamActive = false; // Matikan deteksi tab
+            
+            // Tutup modal jika ada yang terbuka
+            closeModal();
+            
+            showModal("WAKTU HABIS", "Waktu pengerjaan Anda telah habis. Jawaban akan dikumpulkan secara otomatis.", "alert", () => {
+                submitExam("TIMEOUT");
+            });
+
+            // Fallback auto submit jika siswa tidak klik OK
+            setTimeout(() => {
+                if (!submitted) submitExam("TIMEOUT");
+            }, 3000);
+        }
+
+        // --- LOGIC UTAMA ---
+
+        function startExam(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const no_absen = document.getElementById('no_absen').value;
+            const kelas = document.getElementById('kelas').value;
+
+            if(!nama || !no_absen || !kelas) {
+                showModal("Data Belum Lengkap", "Mohon isi Nama, No Absen, dan Kelas terlebih dahulu.", "alert");
+                return;
+            }
+
+            // Simpan Data Siswa
+            studentData = { nama, no_absen, kelas };
+            
+            // Update UI
+            document.getElementById('display-nama').innerText = nama;
+            document.getElementById('display-kelas').innerText = kelas + ` (${no_absen})`;
+            
+            // Set Initial Timer Display
+            const initHours = Math.floor(EXAM_DURATION_MINUTES / 60);
+            const initMins = EXAM_DURATION_MINUTES % 60;
+            document.getElementById('timer-display').innerText = 
+                `${initHours.toString().padStart(2, '0')}:${initMins.toString().padStart(2, '0')}:00`;
+
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('exam-section').classList.remove('hidden');
+
+            renderQuestions();
+            startTimer();
+            
+            // Aktifkan Mode Ujian
+            isExamActive = true;
+            try {
+                document.documentElement.requestFullscreen().catch((e) => console.log("Fullscreen blocked or not supported"));
+            } catch(err) { console.log(err); }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            finalQuestions.forEach((q, index) => {
+                const num = index + 1;
+                let optionsHtml = '';
+                ['A', 'B', 'C', 'D', 'E'].forEach(opt => {
+                    optionsHtml += `
+                        <label class="flex items-start cursor-pointer group mb-3">
+                            <input type="radio" name="q_${q.id}" value="${opt}" class="hidden option-radio" onchange="saveAnswer(${q.id}, '${opt}')">
+                            <div class="flex-1 border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition flex items-center">
+                                <span class="radio-dot flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-white bg-white"></span>
+                                <span class="font-semibold mr-3 text-gray-500 w-6">${opt}.</span>
+                                <span class="text-gray-700">${q.options[opt]}</span>
+                            </div>
+                        </label>
+                    `;
+                });
+
+                const html = `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <div class="flex items-start mb-4">
+                            <span class="bg-blue-600 text-white font-bold rounded-lg w-8 h-8 flex items-center justify-center flex-shrink-0 mt-1 mr-4">${num}</span>
+                            <p class="text-gray-800 text-lg leading-relaxed">${q.text}</p>
+                        </div>
+                        <div class="ml-12">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        function saveAnswer(questionId, answer) {
+            userAnswers[questionId] = answer;
+        }
+
+        // --- SISTEM KEAMANAN & SUBMIT ---
+        
+        // Deteksi ganti tab
+        document.addEventListener("visibilitychange", () => {
+            if (isExamActive && document.hidden && !submitted) {
+                isExamActive = false;
+                showModal("PELANGGARAN TERDETEKSI", "Anda terdeteksi keluar dari aplikasi ujian.<br>Jawaban akan otomatis dikumpulkan.", "alert", () => {
+                    submitExam("TAB_SWITCH");
+                });
+                // Fallback jika user tidak klik OK dalam 3 detik
+                setTimeout(() => { if(!submitted) submitExam("TAB_SWITCH"); }, 3000);
+            }
+        });
+
+        // Handler tombol submit manual
+        function handleMainSubmit() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const total = finalQuestions.length;
+            
+            if(answeredCount < total) {
+                showModal("Jawaban Belum Lengkap", `Anda baru menjawab <b>${answeredCount}</b> dari <b>${total}</b> soal.<br>Yakin ingin mengumpulkan sekarang?`, "confirm", () => {
+                    submitExam("NORMAL");
+                });
+            } else {
+                showModal("Kumpulkan Jawaban", "Apakah Anda yakin ingin menyelesaikan ujian ini?", "confirm", () => {
+                    submitExam("NORMAL");
+                });
+            }
+        }
+
+        function submitExam(reason = "NORMAL") {
+            if (submitted) return; // Prevent double submit
+            submitted = true;
+            isExamActive = false;
+            clearInterval(timerInterval); // Stop Timer
+
+            document.getElementById('custom-modal').classList.add('hidden'); // Tutup modal apa saja
+            document.getElementById('loading-overlay').classList.remove('hidden'); // Show loading
+
+            // 1. Hitung Nilai
+            let correctCount = 0;
+            finalQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.key) {
+                    correctCount++;
+                }
+            });
+            const finalScore = correctCount * 2;
+
+            // 2. Tentukan Status Text
+            let statusText = "SELESAI NORMAL";
+            if (reason === "TAB_SWITCH") statusText = "DISKUALIFIKASI (Keluar Tab)";
+            if (reason === "TIMEOUT") statusText = "WAKTU HABIS";
+
+            // 3. Siapkan Data
+            const payload = {
+                timestamp: new Date().toISOString(),
+                nama: studentData.nama,
+                kelas: studentData.kelas,
+                no_absen: studentData.no_absen,
+                nilai: finalScore,
+                status: statusText,
+                jawaban_benar: correctCount,
+                total_soal: finalQuestions.length
+            };
+
+            // 4. Kirim Data
+            const formData = new FormData();
+            for (const key in payload) {
+                formData.append(key, payload[key]);
+            }
+
+            // Gunakan fetch dengan mode no-cors
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                body: formData,
+                mode: "no-cors"
+            })
+            .then(() => {
+                setTimeout(() => showResult(finalScore, reason), 1000);
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                setTimeout(() => showResult(finalScore, reason), 1000);
+            });
+        }
+
+        function showResult(score, reason) {
+            document.getElementById('loading-overlay').classList.add('hidden');
+            document.getElementById('exam-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+            
+            // Ubah pesan jika waktu habis
+            if (reason === "TIMEOUT") {
+                document.getElementById('result-message').innerHTML = "<span class='text-red-500 font-bold'>Waktu Habis!</span> Jawaban Anda tersimpan otomatis.";
+            }
+
+            // Animasi angka
+            const scoreEl = document.getElementById('final-score');
+            let current = 0;
+            const step = Math.ceil(score / 50); // Kecepatan animasi
+            const timer = setInterval(() => {
+                current += step;
+                if(current >= score) {
+                    current = score;
+                    clearInterval(timer);
+                }
+                scoreEl.innerText = current;
+            }, 30);
+        }
+
+    </script>
+</body>
+</html>
